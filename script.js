@@ -5,12 +5,14 @@ const TEXT = {
     error: "Couldn't get your IP address. Check your connection and reload the page.",
     copy: "Copy",
     copied: "Copied",
+    details: "Details on ipinfo.io",
   },
   hy: {
     loading: "Որոնում է…",
     error: "Չհաջողվեց ստանալ IP հասցեն։ Ստուգեք կապը և թարմացրեք էջը։",
     copy: "Պատճենել",
     copied: "Պատճենված է",
+    details: "Մանրամասներ ipinfo.io-ում",
   },
 };
 
@@ -28,7 +30,15 @@ function showLoading() {
 
 function showIp(ip) {
   display.className = "ip-output";
-  display.textContent = ip;
+  // The IP links to ipinfo.io for details (location, ISP), opened in a new tab.
+  const link = document.createElement("a");
+  link.href = `https://ipinfo.io/${encodeURIComponent(ip)}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "ip-link";
+  link.title = MSG.details;
+  link.textContent = ip;
+  display.replaceChildren(link);
   copyButton.textContent = MSG.copy;
   copyButton.hidden = false;
 }
