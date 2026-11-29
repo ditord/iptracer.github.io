@@ -1,38 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Իմ IP հասցեն է</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style2.css">
-     <!-- Google tag (gtag.js) -->
-     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2YZ7RWL4Y8"></script>
-     <script>
-         window.dataLayer = window.dataLayer || [];
-         function gtag() { dataLayer.push(arguments); }
-         gtag('js', new Date());
- 
-         gtag('config', 'G-2YZ7RWL4Y8');
-     </script>
-</head>
-<body>
-    <div class="container">
-        <p>
-            <a href="index-en.html" class="button">En</a>
-            <a href="index.html" class="button">Am</a>
-        </p>
-        <div class="logo">
-            <img src="cyberhubamlogo.jpg" alt="">
-        </div>
-        <h1 class="hero-title">View your IP Address</h1>
+<html lang="en" dir="ltr">
 
-        <div class="ip-box">
-        <!--    <h1 class="ip-title">My IP Address</h1> -->
-            <p>Your public IP address is:</p>
-            <p id="ip-address" class="ip-address">Fetching...</p>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <title>View your IP address | CyberHUB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?v=2">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2YZ7RWL4Y8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-2YZ7RWL4Y8');
+  </script>
+</head>
+
+<body>
+  <main class="container">
+    <nav class="topbar">
+      <div class="lang">
+        <a href="index-en.html" lang="en" class="active" aria-current="true">EN</a>
+        <a href="index.html" lang="hy">ՀՅ</a>
+      </div>
+    </nav>
+
+    <header class="brand">
+      <img src="cyberhubamlogo.jpg" alt="CyberHUB">
+      <h1>View your IP address</h1>
+      <p class="lead">Your public IP address, as websites see it</p>
+    </header>
+
+    <div class="result">
+      <output id="ip-address" class="ip-output loading" aria-live="polite">Looking up…</output>
+      <button type="button" id="copy-ip" class="btn" hidden>Copy</button>
     </div>
-    <script src="script.js"></script>
+
+    <p class="note">Your IP address is looked up through the ipify service. We don't store it.</p>
+  </main>
+  <script src="script.js?v=2"></script>
 </body>
+
 </html>

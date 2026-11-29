@@ -1,55 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap');
+
+/* Same tokens and card layout as pw.cyberhub.am, so the CyberHUB tools look like one family. */
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg       : #8e8e9d;
+  --card     : #ffffff;
+  --text     : #1f2430;
+  --muted    : #5b6070;
+  --border   : #d6d8de;
+  --soft     : #eef0f3;
+  --accent   : #2f6fb0;
+  --accent-dk: #24578c;
+  --error    : #e5484d;
+  --radius   : 10px;
+}
+
+* {
+  margin    : 0;
+  padding   : 0;
+  box-sizing: border-box;
+}
+
 body {
-    margin: 0;
-    padding: 0;
-    background-color: #333; /* Dark gray background */
-    color: #fff;
-    font-family: Arial, sans-serif;
+  font-family: 'Poppins', 'Noto Sans Armenian', system-ui, sans-serif;
+  background : var(--bg);
+  color      : var(--text);
+  line-height: 1.5;
+  padding    : 48px 16px;
+  overflow-y : scroll;
 }
 
-a {
-    color: #fff;
-    text-decoration: none;
-}
-
-.navbar {
-    background-color: #111;
-    padding: 20px 0;
-}
-
+/* ---------- Card ---------- */
 .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
+  width        : 100%;
+  max-width    : 680px;
+  margin       : 0 auto;
+  background   : var(--card);
+  border-radius: 14px;
+  padding      : 28px 32px 32px;
+  box-shadow   : 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
-.logo {
-    width: 120px;
+/* ---------- Top bar: language ---------- */
+.topbar {
+  display        : flex;
+  justify-content: flex-end;
+  align-items    : center;
 }
 
-.hero {
-    background-image: url('netflix-background.jpg'); /* Replace with your background image */
-    background-size: cover;
-    background-position: center;
-    padding: 200px 0;
-    text-align: center;
+.lang {
+  display: flex;
+  gap    : 4px;
 }
 
-.hero-title {
-    font-size: 50px;
-    font-weight: bold;
-    margin: 20px 0;
-    color: black;
+.lang a {
+  padding        : 4px 8px;
+  border-radius  : 6px;
+  font-size      : 13px;
+  font-weight    : 600;
+  color          : var(--muted);
+  text-decoration: none;
 }
 
-.ip-box {
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
-    border: 2px solid #fff; /* White border */
-    padding: 20px;
-    border-radius: 10px;
-    margin-top: 20px;
+.lang a:hover { background: var(--soft); }
+.lang a.active { color: var(--accent); }
+
+/* ---------- Header ---------- */
+.brand {
+  text-align: center;
+  margin    : 20px 0 24px;
 }
 
-.ip-address {
-    font-size: 36px;
-    font-weight: bold;
+.brand img {
+  width : 88px;
+  height: 88px;
+}
+
+.brand h1 {
+  font-size  : 28px;
+  line-height: 1.25;
+  margin-top : 8px;
+}
+
+.brand .lead {
+  color     : var(--muted);
+  margin-top: 4px;
+}
+
+/* ---------- IP result ---------- */
+.result {
+  display      : flex;
+  align-items  : center;
+  gap          : 8px;
+  padding      : 8px 8px 8px 16px;
+  min-height   : 64px;
+  border       : 2px solid var(--border);
+  border-radius: var(--radius);
+  background   : #fafbfc;
+}
+
+.ip-output {
+  flex       : 1;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size  : 24px;
+  font-weight: 600;
+  word-break : break-all;
+}
+
+.ip-output.loading { color: var(--muted); font-size: 18px; font-weight: 500; }
+.ip-output.error   { color: var(--error); font-size: 16px; font-weight: 500; font-family: inherit; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display        : inline-flex;
+  align-items    : center;
+  justify-content: center;
+  gap            : 6px;
+  padding        : 8px 16px;
+  border         : 1px solid var(--border);
+  border-radius  : 8px;
+  background     : var(--card);
+  color          : var(--text);
+  font           : inherit;
+  font-size      : 14px;
+  font-weight    : 500;
+  cursor         : pointer;
+  white-space    : nowrap;
+  text-decoration: none;
+}
+
+.btn:hover { background: var(--soft); }
+.btn[hidden] { display: none; }
+
+/* ---------- Note ---------- */
+.note {
+  margin-top   : 28px;
+  padding      : 12px 14px;
+  border-left  : 3px solid var(--border);
+  background   : #fafbfc;
+  font-size    : 13px;
+  color        : var(--muted);
+  border-radius: 0 8px 8px 0;
+}
+
+:focus-visible {
+  outline       : 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 520px) {
+  body { padding: 16px 10px; }
+  .container { padding: 20px 18px 24px; }
+  .brand h1 { font-size: 23px; }
+  .brand img { width: 72px; height: 72px; }
+  .ip-output { font-size: 20px; }
 }
